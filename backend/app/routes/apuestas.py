@@ -183,6 +183,7 @@ def listar_apuestas(
     user: Usuario = Depends(get_current_user),
     db: Session = Depends(get_db),
     limit: int = 200,
+    offset: int = 0,
     loteria: Optional[str] = None,
     fecha: Optional[str] = None,
 ):
@@ -197,6 +198,7 @@ def listar_apuestas(
     apuestas = (
         query
         .order_by(Apuesta.created_at.desc())
+        .offset(offset)
         .limit(limit)
         .all()
     )

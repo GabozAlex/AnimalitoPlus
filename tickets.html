@@ -107,8 +107,13 @@
           <h6><i class="fas fa-headset me-1"></i> Soporte</h6>
           <a href="https://wa.me/584123656230" target="_blank" rel="noopener" class="footer-wa"><i class="fab fa-whatsapp me-1"></i> +58 412-365-6230</a>
           <p style="font-size:11px;margin-top:8px;">GabozAlex-PC — Soporte técnico</p>
-        </div>
-      </div>
+    </div>
+    <div class="text-center mt-2">
+      <button id="loadMoreBtn" class="btn btn-outline-primary btn-sm" onclick="cargarTickets(true)" style="display:none;">
+        <i class="fas fa-chevron-down me-1"></i> Ver más
+      </button>
+    </div>
+  </div>
       <div class="footer-bottom">
         AnimalitoPlus &copy; 2026 — Todos los derechos reservados. Esta plataforma es un punto de venta de loterías oficiales.
       </div>
@@ -132,24 +137,36 @@
   <script src="js/app.js"></script>
   <script>
     const LOTERIAS = { lotto_activo: 'Lotto Activo', la_granjita: 'La Granjita', selvaplus: 'Selva Plus' };
+    const TICKETS_LIMIT = 50;
+    let ticketsOffset = 0;
+    let hasMore = true;
 
-    async function cargarTickets() {
+    async function cargarTickets(append = false) {
       const tbody = document.getElementById('ticketsBody');
-      tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">Cargando...</td></tr>';
+      const loadMoreBtn = document.getElementById('loadMoreBtn');
+      if (!append) {
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">Cargando...</td></tr>';
+        ticketsOffset = 0;
+        hasMore = true;
+        if (loadMoreBtn) loadMoreBtn.style.display = 'none';
+      }
       try {
         const loteria = document.getElementById('loteriaSelect').value;
         const fecha = document.getElementById('datePicker').value;
-        let url = '/api/apuestas?limit=100';
+        let url = `/api/apuestas?limit=${TICKETS_LIMIT}&offset=${ticketsOffset}`;
         if (loteria) url += '&loteria=' + encodeURIComponent(loteria);
         if (fecha) url += '&fecha=' + encodeURIComponent(fecha);
         const res = await apiFetch(url);
         if (!res.ok) throw new Error('Error al cargar');
         const apuestas = await res.json();
         if (!apuestas || apuestas.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">Sin tickets</td></tr>';
+          if (!append) tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">Sin tickets</td></tr>';
+          if (loadMoreBtn) loadMoreBtn.style.display = 'none';
+          hasMore = false;
           return;
         }
-        tbody.innerHTML = apuestas.map(a => {
+        hasMore = apuestas.length >= TICKETS_LIMIT;
+        const rows = apuestas.map(a => {
           const animales = a.detalles?.map(d => `#${d.animal_id} Bs ${d.monto}`).join(', ') || '—';
           const total = a.total || a.detalles?.reduce((s, d) => s + d.monto, 0) || 0;
           const estadoClass = a.estado === 'ganada' ? 'text-success' : a.estado === 'perdida' ? 'text-danger' : 'text-warning';
@@ -164,8 +181,15 @@
             <td><button class="btn btn-sm btn-outline-primary" onclick="verTicket(${a.id})"><i class="fas fa-print"></i></button></td>
           </tr>`;
         }).join('');
+        if (append) {
+          tbody.insertAdjacentHTML('beforeend', rows);
+        } else {
+          tbody.innerHTML = rows;
+        }
+        ticketsOffset += apuestas.length;
+        if (loadMoreBtn) loadMoreBtn.style.display = hasMore ? '' : 'none';
       } catch (e) {
-        tbody.innerHTML = '<tr><td colspan="8" class="text-center text-danger py-4">Error al cargar</td></tr>';
+        if (!append) tbody.innerHTML = '<tr><td colspan="8" class="text-center text-danger py-4">Error al cargar</td></tr>';
       }
     }
 
