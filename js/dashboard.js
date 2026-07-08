@@ -108,39 +108,33 @@ function renderAnimalGrid() {
   const imgName = a => a.nombre.charAt(0) + a.nombre.slice(1).toLowerCase();
   const animalById = id => ANIMALES.find(a => String(a.id) === String(id));
 
-  // Roulette zero cells (left column)
+  // Especiales 00 y 0 en la primera fila
   const zero00 = animalById('00');
   const zero0 = animalById('0');
   let html = `
-    <div class="animal-item roulette-cell zero" data-id="00" onclick="toggleAnimal('00')" style="grid-column:1;grid-row:1/4;">
+    <div class="animal-item roulette-cell zero" data-id="00" onclick="toggleAnimal('00')" style="grid-column:1;grid-row:1;">
       <div class="roulette-num">00</div>
       <img src="img/animales/${imgFolder}/${imgName(zero00)}.webp" alt="BALLENA" class="roulette-img">
       <div class="roulette-name">${zero00.nombre}</div>
     </div>
-    <div class="animal-item roulette-cell zero" data-id="0" onclick="toggleAnimal('0')" style="grid-column:1;grid-row:4/7;">
+    <div class="animal-item roulette-cell zero" data-id="0" onclick="toggleAnimal('0')" style="grid-column:2;grid-row:1;">
       <div class="roulette-num">0</div>
       <img src="img/animales/${imgFolder}/${imgName(zero0)}.webp" alt="DELFIN" class="roulette-img">
       <div class="roulette-name">${zero0.nombre}</div>
     </div>
   `;
 
-  // 6 rows × 6 columns — two vertical blocks of 3 rows each
-  const rows = [
-    // 1-18 block
-    [3,6,9,12,15,18],
-    [2,5,8,11,14,17],
-    [1,4,7,10,13,16],
-    // 19-36 block
-    [21,24,27,30,33,36],
-    [20,23,26,29,32,35],
-    [19,22,25,28,31,34],
-  ];
+  // 12 rows × 3 columns — números en orden secuencial 1-36
+  const rows = [];
+  for (let i = 0; i < 36; i += 3) {
+    rows.push([i + 1, i + 2, i + 3]);
+  }
 
   rows.forEach((row, rIdx) => {
     row.forEach((num, cIdx) => {
       const a = animalById(num);
       html += `
-        <div class="animal-item roulette-cell ${isRed(num) ? 'red' : 'black'}" data-id="${num}" onclick="toggleAnimal('${num}')" style="grid-column:${cIdx + 2};grid-row:${rIdx + 1};">
+        <div class="animal-item roulette-cell ${isRed(num) ? 'red' : 'black'}" data-id="${num}" onclick="toggleAnimal('${num}')" style="grid-column:${cIdx + 1};grid-row:${rIdx + 2};">
           <div class="roulette-num">${num}</div>
           <img src="img/animales/${imgFolder}/${imgName(a)}.webp" alt="${a.nombre}" class="roulette-img">
           <div class="roulette-name">${a.nombre}</div>
