@@ -369,7 +369,8 @@ async function showRechargeModal() {
       </div>
       <div class="mb-2">
         <label class="form-label">Monto a recargar (Bs) <span class="text-danger">*</span></label>
-        <input type="number" id="swal-monto" class="form-control" min="1" step="0.5" placeholder="Ej: 50">
+        <small class="text-muted d-block mb-1">Mínimo Bs 10 — Máximo Bs 10.000</small>
+        <input type="number" id="swal-monto" class="form-control" min="10" max="10000" step="0.5" placeholder="Ej: 50">
         <div class="quick-amounts" style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;">
           <button type="button" class="btn btn-sm btn-outline-secondary" onclick="document.getElementById('swal-monto').value=10">Bs 10</button>
           <button type="button" class="btn btn-sm btn-outline-secondary" onclick="document.getElementById('swal-monto').value=20">Bs 20</button>
@@ -453,7 +454,8 @@ async function showWithdrawModal() {
       </div>
       <div class="mb-3">
         <label class="form-label">Monto a retirar (Bs)</label>
-        <input type="number" id="swal-withdraw" class="form-control" min="1" max="${saldoActual}" step="0.5" placeholder="Ej: 20">
+        <small class="text-muted d-block mb-1">Mínimo Bs 10 — Máximo Bs 10.000</small>
+        <input type="number" id="swal-withdraw" class="form-control" min="10" max="${Math.min(10000, saldoActual)}" step="0.5" placeholder="Ej: 20">
         <div class="quick-amounts" style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;">
           <button type="button" class="btn btn-sm btn-outline-danger" onclick="document.getElementById('swal-withdraw').value=Math.min(10, ${saldoActual})">Bs 10</button>
           <button type="button" class="btn btn-sm btn-outline-danger" onclick="document.getElementById('swal-withdraw').value=Math.min(20, ${saldoActual})">Bs 20</button>
