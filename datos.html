@@ -61,9 +61,9 @@
     <div class="stats-card">
       <div class="table-responsive">
         <table class="table table-sm table-custom" style="font-size:12px;">
-          <thead><tr><th>Fecha</th><th>Lotería</th><th>Usuario</th><th>Animal</th><th>Apostó</th><th>Premio</th></tr></thead>
+          <thead><tr><th>Fecha</th><th>Hora</th><th>Lotería</th><th>Usuario</th><th>Animal</th><th>Apostó</th><th>Premio</th></tr></thead>
           <tbody id="ganadoresBody">
-            <tr><td colspan="6" class="text-center text-muted py-3">Selecciona una lotería para ver ganadores</td></tr>
+            <tr><td colspan="7" class="text-center text-muted py-3">Selecciona una lotería para ver ganadores</td></tr>
           </tbody>
         </table>
       </div>
@@ -134,12 +134,12 @@
       const url = loteria ? `/api/resultados/ganadores?loteria=${encodeURIComponent(loteria)}` : '/api/resultados/ganadores';
       const res = await apiFetch(url);
       if (!res.ok) {
-        document.getElementById('ganadoresBody').innerHTML = '<tr><td colspan="6" class="text-center text-danger py-3">Error al cargar ganadores</td></tr>';
+        document.getElementById('ganadoresBody').innerHTML = '<tr><td colspan="7" class="text-center text-danger py-3">Error al cargar ganadores</td></tr>';
         return;
       }
       const ganadores = await res.json();
       if (ganadores.length === 0) {
-        document.getElementById('ganadoresBody').innerHTML = '<tr><td colspan="6" class="text-center text-muted py-3">Sin ganadores aún</td></tr>';
+        document.getElementById('ganadoresBody').innerHTML = '<tr><td colspan="7" class="text-center text-muted py-3">Sin ganadores aún</td></tr>';
         return;
       }
       const loterias = { lotto_activo: 'Lotto Activo', la_granjita: 'La Granjita', selvaplus: 'Selva Plus' };
@@ -148,6 +148,7 @@
         const animalIcon = an ? `<i class="fas ${an.icono} me-1"></i>${an.nombre}` : g.animal_id;
         return `<tr>
           <td>${g.fecha}</td>
+          <td>${g.horario}</td>
           <td>${loterias[g.loteria] || g.loteria}</td>
           <td>${g.usuario_nombre}</td>
           <td>${animalIcon}</td>

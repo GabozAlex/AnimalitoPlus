@@ -96,8 +96,10 @@ def listar_ganadores_publico(
             Usuario,
         )
         .join(DetalleApuesta, DetalleApuesta.apuesta_id == Apuesta.id)
+        .join(Resultado, Resultado.sorteo_id == Apuesta.sorteo_id)
         .join(Usuario, Usuario.id == Apuesta.usuario_id)
         .filter(Apuesta.estado == "ganada")
+        .filter(DetalleApuesta.animal_id == Resultado.animal_id)
     )
     if loteria:
         query = query.filter(Apuesta.loteria == loteria)
