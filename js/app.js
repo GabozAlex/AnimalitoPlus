@@ -54,11 +54,21 @@ function getCurrentUser() {
   return data ? JSON.parse(data) : null;
 }
 
-function apiFetch(path, options = {}) {
+async function apiFetch(path, options = {}) {
   const token = getToken();
   const headers = { 'Content-Type': 'application/json', ...options.headers };
   if (token) headers['Authorization'] = `Bearer ${token}`;
-  return fetch(`${API_BASE}${path}`, { ...options, headers });
+  let res = await fetch(`${API_BASE}${path}`, { ...options, headers });
+  if (res.status === 503) {
+    await new Promise(r => setTimeout(r, 2000));
+    res = await fetch(`${API_BASE}${path}`, { ...options, headers });
+  }
+  if (res.status === 401) {
+    localStorage.removeItem('animalito_token');
+    localStorage.removeItem('animalito_user');
+    window.location.href = 'login.html';
+  }
+  return res;
 }
 
 async function updateBalanceDisplay() {
