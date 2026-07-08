@@ -1,3 +1,24 @@
+# Data and logs directories
+data/
+logs/
+backend/downloaded_files/
+
+# macOS
+.DS_Store
+
+# Python packaging
+*.egg-info/
+dist/
+build/
+*.whl
+
+# Database files
+*.db
+*.sqlite3
+
+# Certificate files
+*.crt
+
 # Downloaded reference pages (not part of the project)
 Area segura del jugador _ LoteriaDeHoy.html
 Area segura del jugador _ LoteriaDeHoy_files/

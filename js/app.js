@@ -286,13 +286,7 @@ const BANCOS = [
   { codigo: '0601', nombre: 'Instituto Municipal de Crédito Popular' },
 ];
 
-const CASA = {
-  nombre: 'Gabriel Alejandro Rosas Rosas',
-  banco: 'Banco Mercantil',
-  banco_codigo: '0105',
-  cedula: '27650586',
-  telefono: '4123656230',
-};
+const CASA = {};
 
 const MOVIL_PREFIXES = ['412', '414', '416', '424', '426'];
 

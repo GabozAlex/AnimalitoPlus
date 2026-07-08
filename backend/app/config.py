@@ -6,21 +6,21 @@ class Settings(BaseSettings):
     database_url: str
     secret_key: str
     algorithm: str = "HS256"
-    access_token_expire_minutes: int = 1440
-    admin_email: str = "admin@animalitoplus.com"
+    access_token_expire_minutes: int = 60
+    admin_email: str = ""
     admin_password: str = ""
-    test_email: str = "test@animalitoplus.com"
+    test_email: str = ""
     test_password: str = ""
-    casa_nombre: str = "Casa"
-    casa_banco: str = "Banco Mercantil"
-    casa_banco_codigo: str = "0105"
+    casa_nombre: str = ""
+    casa_banco: str = ""
+    casa_banco_codigo: str = ""
     casa_cedula: str = ""
     casa_telefono: str = ""
-    smtp_host: str = "smtp.gmail.com"
-    smtp_port: int = 587
-    smtp_user: str = "animalitoplus@gmail.com"
+    smtp_host: str = ""
+    smtp_port: int = 0
+    smtp_user: str = ""
     smtp_password: str = ""
-    reset_url_base: str = "https://animalito-plus.vercel.app"
+    reset_url_base: str = ""
 
     class Config:
         env_file = ".env"

@@ -77,11 +77,8 @@ CREATE TABLE IF NOT EXISTS transacciones (
 CREATE INDEX idx_transacciones_usuario ON transacciones(usuario_id);
 CREATE INDEX idx_transacciones_fecha ON transacciones(created_at);
 
--- 6. CREAR ADMIN INICIAL (cambiar credenciales)
--- Contraseña: admin123 (hash bcrypt generado automáticamente)
-INSERT INTO usuarios (nombre, apellido, correo, clave, rol)
-SELECT 'Admin', 'Principal', 'admin@animalitoplus.com', '$2b$12$RJh.PFrXlCsXF9G2VY8HLeMCU0I03fg5hdjfYh5Ldq/vuJDLBTam6', 'admin'
-WHERE NOT EXISTS (SELECT 1 FROM usuarios WHERE correo = 'admin@animalitoplus.com');
+-- NOTA: El admin inicial se crea automáticamente desde `seed_initial_users()`
+-- usando las variables de entorno ADMIN_EMAIL y ADMIN_PASSWORD.
 
 -- 7. CONFIGURACION (banco para recargas, límites, etc.)
 CREATE TABLE IF NOT EXISTS config (
@@ -90,7 +87,7 @@ CREATE TABLE IF NOT EXISTS config (
 );
 
 INSERT INTO config (clave, valor)
-VALUES ('casa', '{"nombre":"Gabriel Alejandro Rosas Rosas","banco":"Banco Mercantil","banco_codigo":"0105","cedula":"27650586","telefono":"4123656230"}')
+VALUES ('casa', '{"nombre":"","banco":"","banco_codigo":"","cedula":"","telefono":""}')
 ON CONFLICT (clave) DO NOTHING;
 
 INSERT INTO config (clave, valor)

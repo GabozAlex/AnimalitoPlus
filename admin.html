@@ -163,6 +163,9 @@
               </select>
             </div>
             <div class="col-2">
+              <input type="number" class="form-control form-control-sm" id="resNumero" placeholder="N°" min="0" max="36" required>
+            </div>
+            <div class="col-2">
               <button class="btn btn-sm btn-gold w-100"><i class="fas fa-check"></i></button>
             </div>
           </div>
@@ -656,7 +659,7 @@
         loteria: document.getElementById('resLoteria').value,
         horario: document.getElementById('resHorario').value,
         animal_id: document.getElementById('resAnimal').value,
-        numero: String(Math.floor(Math.random() * 100)).padStart(2, '0'),
+        numero: document.getElementById('resNumero').value,
       };
       try {
         const res = await fetch(`${API}/api/admin/resultados`, {
