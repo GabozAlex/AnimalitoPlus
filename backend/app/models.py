@@ -50,6 +50,8 @@ class Usuario(Base):
     codigo_referido = Column(String(20), unique=True, index=True)
     referido_por = Column(Integer, ForeignKey("usuarios.id"), nullable=True)
     bono_referido = Column(Boolean, default=False)
+    reset_token = Column(String(255), nullable=True, index=True)
+    reset_token_expira = Column(DateTime, nullable=True)
     created_at = Column(DateTime, default=datetime.now)
 
     apuestas = relationship("Apuesta", back_populates="usuario")

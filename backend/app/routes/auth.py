@@ -1,14 +1,37 @@
 import secrets
+from datetime import datetime, timedelta
+import smtplib
+from email.mime.text import MIMEText
 from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models import Usuario
-from app.schemas import UsuarioCreate, UsuarioLogin, UsuarioOut, UsuarioUpdate, Token, PasswordChange
+from app.schemas import UsuarioCreate, UsuarioLogin, UsuarioOut, UsuarioUpdate, Token, PasswordChange, ForgotPasswordRequest, ResetPasswordRequest
 from app.auth import hash_password, verify_password, create_access_token, get_current_user
 from app.limiter import limiter
+from app.config import get_settings
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
+
+
+def _enviar_email(destinatario: str, asunto: str, cuerpo_html: str):
+    settings = get_settings()
+    if not settings.smtp_password:
+        print(f"[email] SMTP_PASSWORD no configurada, no se envió correo a {destinatario}")
+        return
+    msg = MIMEText(cuerpo_html, "html")
+    msg["Subject"] = asunto
+    msg["From"] = settings.smtp_user
+    msg["To"] = destinatario
+    try:
+        with smtplib.SMTP(settings.smtp_host, settings.smtp_port) as server:
+            server.starttls()
+            server.login(settings.smtp_user, settings.smtp_password)
+            server.send_message(msg)
+        print(f"[email] Correo enviado a {destinatario}")
+    except Exception as e:
+        print(f"[email] Error al enviar a {destinatario}: {e}")
 
 
 @router.post("/register", response_model=Token)
@@ -92,3 +115,48 @@ def change_password(
     user.clave = hash_password(data.new_password)
     db.commit()
     return {"mensaje": "Contraseña actualizada correctamente"}
+
+
+@router.post("/forgot-password")
+@limiter.limit("3/minute")
+def forgot_password(
+    request: Request,
+    data: ForgotPasswordRequest,
+    db: Session = Depends(get_db),
+):
+    usuario = db.query(Usuario).filter(Usuario.correo == data.correo).first()
+    if not usuario:
+        return {"mensaje": "Si el correo existe, recibirás instrucciones"}
+    token = secrets.token_urlsafe(32)
+    usuario.reset_token = token
+    usuario.reset_token_expira = datetime.now() + timedelta(hours=1)
+    db.commit()
+    settings = get_settings()
+    link = f"{settings.reset_url_base}/reset-password.html?token={token}"
+    _enviar_email(
+        data.correo,
+        "Recuperación de contraseña - AnimalitoPlus",
+        f"""
+        <h2>Recuperación de contraseña</h2>
+        <p>Haz clic en el siguiente enlace para restablecer tu contraseña:</p>
+        <p><a href="{link}" style="display:inline-block;padding:12px 24px;background:#0ea5e9;color:#fff;text-decoration:none;border-radius:6px;">Restablecer contraseña</a></p>
+        <p>Este enlace expira en 1 hora.</p>
+        <p>Si no solicitaste esto, ignora este mensaje.</p>
+        """,
+    )
+    return {"mensaje": "Si el correo existe, recibirás instrucciones"}
+
+
+@router.post("/reset-password")
+def reset_password(data: ResetPasswordRequest, db: Session = Depends(get_db)):
+    usuario = db.query(Usuario).filter(
+        Usuario.reset_token == data.token,
+        Usuario.reset_token_expira > datetime.now(),
+    ).first()
+    if not usuario:
+        raise HTTPException(status_code=400, detail="Token inválido o expirado")
+    usuario.clave = hash_password(data.new_password)
+    usuario.reset_token = None
+    usuario.reset_token_expira = None
+    db.commit()
+    return {"mensaje": "Contraseña restablecida correctamente"}
