@@ -138,7 +138,10 @@
     <!-- SECTION: RESULTADOS -->
     <div id="sec-resultados" class="section-admin d-none">
       <h5 class="fw-bold mb-3"><i class="fas fa-list me-1 text-primary"></i> Ingresar resultado</h5>
-      <button class="btn btn-sm btn-primary mb-2" onclick="ejecutarScraper()"><i class="fas fa-robot me-1"></i> Scraper automático</button>
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <input type="date" class="form-control form-control-sm" id="scraperFecha" style="width:auto;">
+        <button class="btn btn-sm btn-primary" onclick="ejecutarScraper()"><i class="fas fa-robot me-1"></i> Scraper</button>
+      </div>
       <div class="stat-card mb-3">
         <form id="resultadoForm" onsubmit="ingresarResultado(event)">
           <div class="row g-2">
@@ -1058,7 +1061,10 @@
 
     async function ejecutarScraper() {
       try {
-        const res = await fetch(`${API}/api/admin/scraper`, { method: 'POST', headers: getHeaders() });
+        const fecha = document.getElementById('scraperFecha').value;
+        let url = `${API}/api/admin/scraper`;
+        if (fecha) url += `?fecha=${encodeURIComponent(fecha)}`;
+        const res = await fetch(url, { method: 'POST', headers: getHeaders() });
         if (!res.ok) { Swal.fire('Error', 'No se pudo ejecutar el scraper', 'error'); return; }
         const data = await res.json();
         Swal.fire('Scraper ejecutado', `${data.total} resultados guardados, ${data.apuestas_procesadas || 0} apuestas procesadas`, 'success');
