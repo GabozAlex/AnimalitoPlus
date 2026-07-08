@@ -20,10 +20,10 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
     tb = "".join(traceback.format_exception(type(exc), exc, exc.__traceback__))
-    print(f"[global_exception] {request.method} {request.url.path}: {exc}\n{tb}")
+    print(f"[500] {request.method} {request.url.path}: {exc}\n{tb}")
     return JSONResponse(
         status_code=500,
-        content={"detail": f"Error interno: {type(exc).__name__}: {str(exc)}"},
+        content={"detail": "Error interno del servidor"},
     )
 
 
