@@ -10,28 +10,42 @@ scheduler = BackgroundScheduler()
 def job_scraper():
     from app.database import SessionLocal
     from app.scraper import run_scraper_parallel
-    from app.models import Resultado, Auditoria
+    from app.models import Resultado, Auditoria, Sorteo
     from app.routes.admin import procesar_apuestas_por_resultado
+    from datetime import date, timedelta
 
     db = SessionLocal()
     try:
         db.execute(text("SELECT pg_advisory_xact_lock(42)"))
-        
-        results = run_scraper_parallel(None, db)
-        total_ganadas = 0
-        for loteria in results.get("loterias", {}):
-            res_list = db.query(Resultado).filter(
-                Resultado.loteria == loteria,
-                Resultado.fecha == results["fecha"],
-            ).all()
-            for r in res_list:
-                total_ganadas += procesar_apuestas_por_resultado(db, r)
-        db.commit()
-        db.add(Auditoria(
-            usuario_id=None, accion="scheduler_scraper",
-            descripcion=f"Auto: {results.get('total', 0)} resultados, {total_ganadas} apuestas",
-        ))
-        db.commit()
+
+        today = date.today()
+        fechas = [today]
+
+        for d in range(1, 8):
+            past = today - timedelta(days=d)
+            pendientes = db.query(Sorteo).filter(
+                Sorteo.fecha == past,
+                Sorteo.estado == "pendiente",
+            ).first()
+            if pendientes:
+                fechas.append(past)
+
+        for f in fechas:
+            results = run_scraper_parallel(f.isoformat(), db)
+            total_ganadas = 0
+            for loteria in results.get("loterias", {}):
+                res_list = db.query(Resultado).filter(
+                    Resultado.loteria == loteria,
+                    Resultado.fecha == results["fecha"],
+                ).all()
+                for r in res_list:
+                    total_ganadas += procesar_apuestas_por_resultado(db, r)
+            db.commit()
+            db.add(Auditoria(
+                usuario_id=None, accion="scheduler_scraper",
+                descripcion=f"Auto {f}: {results.get('total', 0)} resultados, {total_ganadas} apuestas",
+            ))
+            db.commit()
     except Exception:
         db.rollback()
         db.add(Auditoria(
