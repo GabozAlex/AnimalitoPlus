@@ -1,14 +1,16 @@
 # AnimalitoPlus 🐾
 
-Plataforma de lotería de animalitos — apuestas en **lotto_activo**, **la_granjita** y **selvaplus** con 38 animales cada una. Pago Móvil (Mercantil), retiros, panel admin, referidos y más.
+Plataforma de lotería de animalitos — apuestas en **Lotto Activo**, **La Granjita** y **Selva Plus** con 38 animales cada una. Pago Móvil (Mercantil), retiros, panel admin, referidos y más.
 
 ## Stack
 
-- **Backend:** FastAPI + PostgreSQL (desplegado en Railway)
+- **Backend:** FastAPI + PostgreSQL + Docker (desplegado en Render)
 - **Frontend:** HTML / CSS / JS puro + Bootstrap 5 + Font Awesome 6 + SweetAlert2 (desplegado en Vercel)
 - **Auth:** JWT + bcrypt
 - **Pagos:** Pago Móvil manual (Mercantil) — admin confirma la transferencia
-- **PWA:** Instalable en dispositivos móviles
+- **PWA:** Instalable en dispositivos móviles (manifest.json + service worker)
+- **Scraper:** Resultados automáticos desde loteriadehoy.com
+- **Notificaciones:** Polling de novedades al cargar el dashboard
 
 ## Características
 
@@ -16,70 +18,95 @@ Plataforma de lotería de animalitos — apuestas en **lotto_activo**, **la_gran
 - **Recargas** por Pago Móvil (el usuario ingresa referencia, el admin confirma)
 - **Retiros** con validación de saldo disponible
 - **Apuestas** con selección múltiple de animales, 3 loterías y 3 horarios
-- **Resultados automáticos** vía scraper de loteriadehoy.com
+- **Resultados automáticos** vía scraper
 - **Notificaciones** de resultados de apuestas al cargar el dashboard
-- **Límites de apuesta** configurables por admin (máximo por apuesta/hora/día)
+- **Límites de apuesta** configurables por admin (máximo por apuesta / hora / día)
 - **Panel admin:** gestión de pagos, resultados (manual + scraper), configuración, referidos, auditoría
+- **Recuperación de contraseña** vía email (SMTP Gmail)
 - **PWA** con manifest.json y service worker
 
 ## URLs
 
 | Recurso | URL |
 |---|---|
-| Frontend | https://animalito-plus.vercel.app |
-| Backend (API) | https://animalitoplus-production.up.railway.app |
-| Admin login | admin@animalitoplus.com / admin123 |
-| Usuario test | test@test.com / 123456 |
+| Frontend | https://animalitoplus.vercel.app |
+| Backend (API) | https://animalitoplus-production.onrender.com |
+| Health check | https://animalitoplus-production.onrender.com/api/health |
 
 ## Despliegue
 
-### Backend (Railway)
+### Backend (Render + Docker)
 
-El backend está en `backend/`. Railway se configura con `railway.toml`:
+El backend se despliega como servicio Docker en Render:
 
-```toml
-[build]
-buildCommand = "pip install -r requirements.txt"
-
-[deploy]
-startCommand = "uvicorn main:application --host 0.0.0.0 --port $PORT"
-
-[service]
-rootDirectory = "backend"
+```bash
+docker build -t animalitoplus-backend ./backend
+docker push ...
 ```
 
-La variable de entorno `DATABASE_URL` es provista por el add-on PostgreSQL de Railway.
+Render usa el `Dockerfile` en `backend/` que instala dependencias y arranca con `uvicorn`. La base de datos PostgreSQL se conecta mediante el **connection pooler de Supabase** (IPv4, puerto 6543).
+
+**Variables de entorno requeridas** (ver `backend/.env.example`):
+
+| Variable | Descripción |
+|---|---|
+| `DATABASE_URL` | PostgreSQL connection string (Supabase pooler) |
+| `SECRET_KEY` | Clave para JWT |
+| `ALGORITHM` | Algoritmo JWT (HS256) |
+| `ACCESS_TOKEN_EXPIRE_MINUTES` | Expiración del token |
+| `ADMIN_EMAIL` | Email del admin |
+| `ADMIN_PASSWORD` | Password del admin |
+| `TEST_EMAIL` | Email de usuario test |
+| `TEST_PASSWORD` | Password de usuario test |
+| `SMTP_HOST` | Servidor SMTP (smtp.gmail.com) |
+| `SMTP_PORT` | Puerto SMTP (587) |
+| `SMTP_USER` | Usuario SMTP |
+| `SMTP_PASSWORD` | Contraseña de aplicación SMTP |
+| `RESET_URL_BASE` | URL base para enlaces de reset (https://animalitoplus.vercel.app) |
+| `CASA_NOMBRE` | Nombre del operador |
+| `CASA_BANCO` | Banco del operador |
+| `CASA_TELEFONO` | Teléfono del operador |
+| `CASA_CEDULA` | Cédula/RIF del operador |
+| `CASA_TITULAR` | Titular de la cuenta |
+
+Render free tier **duerme tras 15 min de inactividad**. Se mantiene activo con un ping de cron-job.org cada 5 min. El frontend reintenta 503 una vez tras 2s.
 
 ### Frontend (Vercel)
 
-El frontend está en la raíz del repositorio. Vercel se configura como static export apuntando a `index.html`.
+El frontend está en la raíz del repositorio. Vercel se configura como static export apuntando a `index.html`. Cada push a `main` despliega automáticamente.
 
 La URL del backend se define en `js/app.js` como `API_BASE` (auto-detecta localhost vs producción).
 
 ## Desarrollo local
 
-```bash
-# Clonar
-git clone https://github.com/GabozAlex/AnimalitoPlus.git
-cd AnimalitoPlus
+### Backend
 
-# Backend
+```bash
 cd backend
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-# Configurar base de datos local
-cp .env.example .env  # editar DATABASE_URL
-createdb animalitoplus
-psql -d animalitoplus -f schema.sql  # migración inicial
+# Configurar variables de entorno
+cp .env.example .env
+# Editar DATABASE_URL (PostgreSQL local o Supabase)
 
-# Ejecutar servidor
+# Ejecutar
 uvicorn main:application --reload --port 8000
+```
 
-# Frontend (otra terminal)
-cd ..
-# Abrir index.html en navegador o usar live-server
+Con Docker:
+
+```bash
+docker build -t animalitoplus-backend .
+docker run -p 8000:8000 --env-file .env animalitoplus-backend
+```
+
+### Frontend
+
+```bash
+python3 -m http.server 3000 --bind localhost
+# O con live-server:
 npx live-server .
 ```
 
@@ -89,22 +116,23 @@ npx live-server .
 ├── backend/
 │   ├── app/
 │   │   ├── __init__.py          # App FastAPI + CORS
-│   │   ├── config.py            # Settings (DB, JWT)
+│   │   ├── config.py            # Settings (DB, JWT, SMTP)
 │   │   ├── database.py          # SQLAlchemy engine + session
-│   │   ├── models.py            # Modelos: Usuario, Apuesta, etc.
-│   │   ├── schemas.py           # Pydantic schemas
-│   │   ├── auth.py              # JWT helpers
+│   │   ├── models.py            # Modelos: Usuario, Apuesta, Resultado, etc.
+│   │   ├── schemas.py           # Pydantic schemas (request/response)
+│   │   ├── animales.py           # Catálogo de 38 animales
+│   │   ├── seed.py               # Seed de usuarios iniciales
 │   │   └── routes/
-│   │       ├── auth.py          # Login / Register / Perfil
+│   │       ├── auth.py          # Login / Register / Perfil / Password reset
 │   │       ├── apuestas.py      # CRUD apuestas + novedades
-│   │       ├── resultados.py    # Resultados + scraper
+│   │       ├── resultados.py    # Resultados + scraper + ganadores
 │   │       ├── pagos.py         # Recargas / Retiros
-│   │       └── admin.py         # Admin: pagos, resultados, config, referidos, auditoría
+│   │       └── admin.py         # Admin: todo
 │   ├── main.py                  # Punto de entrada uvicorn
-│   ├── schema.sql               # Migración inicial de DB
+│   ├── Dockerfile               # Imagen Docker para Render
+│   ├── .env.example             # Variables de entorno de ejemplo
 │   └── requirements.txt
 ├── css/
-│   ├── bootstrap.min.css
 │   └── style.css                # Estilos personalizados
 ├── js/
 │   ├── app.js                   # Utilidades globales, API fetch, PWA
@@ -118,11 +146,13 @@ npx live-server .
 │   │   └── selvaplus/
 │   ├── loterias/                # Logos de loterías (3 archivos)
 │   ├── icon-192.svg
-│   └── icon-512.svg
+│   ├── icon-512.svg
+│   └── og-image.svg             # Open Graph image para redes
 ├── manifest.json                # PWA manifest
 ├── service-worker.js            # Service worker
-├── *.html                       # Páginas: index, login, register, dashboard, admin, etc.
-└── README.md
+├── robots.txt                   # Instrucciones para crawlers
+├── sitemap.xml                 # Mapa del sitio para Google
+└── *.html                      # Páginas: index, login, register, dashboard, etc.
 ```
 
 ## API endpoints principales
@@ -131,13 +161,17 @@ npx live-server .
 |---|---|---|
 | POST | `/api/auth/login` | Iniciar sesión |
 | POST | `/api/auth/register` | Registrarse (con `codigo_referido` opcional) |
-| GET | `/api/auth/perfil` | Obtener perfil (token requerido) |
+| GET | `/api/auth/perfil` | Obtener perfil |
 | PUT | `/api/auth/perfil` | Actualizar perfil |
+| PUT | `/api/auth/password` | Cambiar contraseña (requiere actual + nueva) |
+| POST | `/api/auth/forgot-password` | Solicitar restablecimiento de contraseña (envía email) |
+| POST | `/api/auth/reset-password` | Restablecer contraseña con token |
 | GET | `/api/auth/balance` | Obtener saldo |
 | POST | `/api/apuestas` | Crear apuesta |
-| GET | `/api/apuestas?loteria=&fecha=` | Historial de apuestas |
+| GET | `/api/apuestas?loteria=&fecha=&offset=` | Historial de apuestas (paginado, 50 por página) |
 | GET | `/api/apuestas/novedades` | Resultados recientes no vistos |
 | GET | `/api/resultados?loteria=&fecha=` | Resultados por lotería |
+| GET | `/api/resultados/ganadores` | Ganadores (solo animales ganadores, no toda la apuesta) |
 | GET | `/api/pagos/historial?tipo=` | Historial de recargas/retiros |
 | POST | `/api/pagos/recarga` | Solicitar recarga |
 | POST | `/api/pagos/retiro` | Solicitar retiro |
@@ -150,13 +184,26 @@ npx live-server .
 | GET | `/api/admin/config/casa` | Ver datos de CASA (admin) |
 | PUT | `/api/admin/config/casa` | Actualizar datos de CASA (admin) |
 | GET | `/api/admin/referidos` | Listar referidos (admin) |
-| GET | `/api/admin/auditoria` | Ver auditoría (admin) |
+| GET | `/api/admin/auditoría` | Ver auditoría (admin) |
 | GET | `/api/health` | Health check |
 
-## Animals
+## SEO
 
-38 animales por lotería (ids: `0`=DELFIN, `00`=BALLENA, 1–36). Cada lotería tiene su propio set de ilustraciones en `img/animales/{loteria}/`.
+La página está optimizada para motores de búsqueda:
+
+- **Meta tags** descriptivos en cada página pública
+- **Open Graph** para previsualización en WhatsApp, Facebook, etc.
+- **sitemap.xml** con todas las URLs públicas y prioridades
+- **robots.txt** que bloquea páginas protegidas (dashboard, admin, etc.)
+- **JSON-LD** con schema.org para que Google entienda la estructura del sitio
+
+Para registrar el sitio en Google:
+
+1. Ir a https://search.google.com/search-console
+2. Agregar propiedad `https://animalitoplus.vercel.app`
+3. Verificar con el meta tag `google-site-verification` (ya está en `index.html`)
+4. Solicitar indexación
 
 ## Licencia
 
-Proyecto privado — uso personal.
+Proyecto privado — uso personal. No redistribuir sin autorización.

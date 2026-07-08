@@ -1,0 +1,24 @@
+<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f172a"/>
+      <stop offset="100%" style="stop-color:#1e293b"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f59e0b"/>
+      <stop offset="100%" style="stop-color:#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <!-- Paw icon -->
+  <text x="600" y="240" text-anchor="middle" font-size="120" fill="url(#gold)" font-family="Arial">🐾</text>
+  <!-- Title -->
+  <text x="600" y="360" text-anchor="middle" font-size="72" fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold">AnimalitoPlus</text>
+  <!-- Subtitle -->
+  <text x="600" y="430" text-anchor="middle" font-size="32" fill="#94a3b8" font-family="Arial, sans-serif">La Suerte te Espera</text>
+  <!-- Loterías -->
+  <text x="600" y="490" text-anchor="middle" font-size="22" fill="#64748b" font-family="Arial, sans-serif">Lotto Activo · La Granjita · Selva Plus</text>
+  <!-- Bottom bar -->
+  <rect x="0" y="600" width="1200" height="30" fill="url(#gold)" opacity="0.3"/>
+  <text x="600" y="620" text-anchor="middle" font-size="16" fill="#475569" font-family="Arial, sans-serif">animalitoplus.vercel.app</text>
+</svg>

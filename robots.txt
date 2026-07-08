@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard.html
+Disallow: /perfil.html
+Disallow: /tickets.html
+Disallow: /admin.html
+Disallow: /reset-password.html
+
+Sitemap: https://animalitoplus.vercel.app/sitemap.xml
