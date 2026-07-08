@@ -20,5 +20,5 @@
   <text x="600" y="490" text-anchor="middle" font-size="22" fill="#64748b" font-family="Arial, sans-serif">Lotto Activo · La Granjita · Selva Plus</text>
   <!-- Bottom bar -->
   <rect x="0" y="600" width="1200" height="30" fill="url(#gold)" opacity="0.3"/>
-  <text x="600" y="620" text-anchor="middle" font-size="16" fill="#475569" font-family="Arial, sans-serif">animalitoplus.vercel.app</text>
+  <text x="600" y="620" text-anchor="middle" font-size="16" fill="#475569" font-family="Arial, sans-serif">animalito-plus.vercel.app</text>
 </svg>

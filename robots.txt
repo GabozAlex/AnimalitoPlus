@@ -6,4 +6,4 @@ Disallow: /tickets.html
 Disallow: /admin.html
 Disallow: /reset-password.html
 
-Sitemap: https://animalitoplus.vercel.app/sitemap.xml
+Sitemap: https://animalito-plus.vercel.app/sitemap.xml

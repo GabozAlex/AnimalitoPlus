@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://animalitoplus.vercel.app/</loc>
+    <loc>https://animalito-plus.vercel.app/</loc>
     <priority>1.0</priority>
     <changefreq>daily</changefreq>
   </url>
   <url>
-    <loc>https://animalitoplus.vercel.app/login.html</loc>
+    <loc>https://animalito-plus.vercel.app/login.html</loc>
     <priority>0.6</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://animalitoplus.vercel.app/register.html</loc>
+    <loc>https://animalito-plus.vercel.app/register.html</loc>
     <priority>0.6</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://animalitoplus.vercel.app/resultados.html</loc>
+    <loc>https://animalito-plus.vercel.app/resultados.html</loc>
     <priority>0.8</priority>
     <changefreq>daily</changefreq>
   </url>
   <url>
-    <loc>https://animalitoplus.vercel.app/datos.html</loc>
+    <loc>https://animalito-plus.vercel.app/datos.html</loc>
     <priority>0.7</priority>
     <changefreq>daily</changefreq>
   </url>

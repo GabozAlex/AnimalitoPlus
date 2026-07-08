@@ -29,7 +29,7 @@ Plataforma de lotería de animalitos — apuestas en **Lotto Activo**, **La Gran
 
 | Recurso | URL |
 |---|---|
-| Frontend | https://animalitoplus.vercel.app |
+| Frontend | https://animalito-plus.vercel.app |
 | Backend (API) | https://animalitoplus-production.onrender.com |
 | Health check | https://animalitoplus-production.onrender.com/api/health |
 
@@ -62,7 +62,7 @@ Render usa el `Dockerfile` en `backend/` que instala dependencias y arranca con 
 | `SMTP_PORT` | Puerto SMTP (587) |
 | `SMTP_USER` | Usuario SMTP |
 | `SMTP_PASSWORD` | Contraseña de aplicación SMTP |
-| `RESET_URL_BASE` | URL base para enlaces de reset (https://animalitoplus.vercel.app) |
+| `RESET_URL_BASE` | URL base para enlaces de reset (https://animalito-plus.vercel.app) |
 | `CASA_NOMBRE` | Nombre del operador |
 | `CASA_BANCO` | Banco del operador |
 | `CASA_TELEFONO` | Teléfono del operador |
@@ -200,7 +200,7 @@ La página está optimizada para motores de búsqueda:
 Para registrar el sitio en Google:
 
 1. Ir a https://search.google.com/search-console
-2. Agregar propiedad `https://animalitoplus.vercel.app`
+2. Agregar propiedad `https://animalito-plus.vercel.app`
 3. Verificar con el meta tag `google-site-verification` (ya está en `index.html`)
 4. Solicitar indexación
 
