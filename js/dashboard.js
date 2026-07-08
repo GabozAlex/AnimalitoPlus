@@ -114,12 +114,12 @@ function renderAnimalGrid() {
   let html = `
     <div class="animal-item roulette-cell zero" data-id="00" onclick="toggleAnimal('00')" style="grid-column:1;grid-row:1;">
       <div class="roulette-num">00</div>
-      <img src="img/animales/${imgFolder}/${imgName(zero00)}.webp" alt="BALLENA" class="roulette-img">
+      <img src="img/animales/${imgFolder}/${imgName(zero00)}.webp" alt="BALLENA" class="roulette-img" loading="lazy">
       <div class="roulette-name">${zero00.nombre}</div>
     </div>
     <div class="animal-item roulette-cell zero" data-id="0" onclick="toggleAnimal('0')" style="grid-column:2;grid-row:1;">
       <div class="roulette-num">0</div>
-      <img src="img/animales/${imgFolder}/${imgName(zero0)}.webp" alt="DELFIN" class="roulette-img">
+      <img src="img/animales/${imgFolder}/${imgName(zero0)}.webp" alt="DELFIN" class="roulette-img" loading="lazy">
       <div class="roulette-name">${zero0.nombre}</div>
     </div>
   `;
@@ -136,7 +136,7 @@ function renderAnimalGrid() {
       html += `
         <div class="animal-item roulette-cell ${isRed(num) ? 'red' : 'black'}" data-id="${num}" onclick="toggleAnimal('${num}')" style="grid-column:${cIdx + 1};grid-row:${rIdx + 2};">
           <div class="roulette-num">${num}</div>
-          <img src="img/animales/${imgFolder}/${imgName(a)}.webp" alt="${a.nombre}" class="roulette-img">
+          <img src="img/animales/${imgFolder}/${imgName(a)}.webp" alt="${a.nombre}" class="roulette-img" loading="lazy">
           <div class="roulette-name">${a.nombre}</div>
         </div>
       `;
