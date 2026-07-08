@@ -16,6 +16,11 @@ class Settings(BaseSettings):
     casa_banco_codigo: str = "0105"
     casa_cedula: str = ""
     casa_telefono: str = ""
+    smtp_host: str = "smtp.gmail.com"
+    smtp_port: int = 587
+    smtp_user: str = "animalitoplus@gmail.com"
+    smtp_password: str = ""
+    reset_url_base: str = "https://animalito-plus.vercel.app"
 
     class Config:
         env_file = ".env"
