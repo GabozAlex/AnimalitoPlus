@@ -197,6 +197,11 @@ class RetiroCreate(BaseModel):
     monto: float = Field(ge=10, le=10000)
 
 
+class PasswordChange(BaseModel):
+    current_password: str = Field(min_length=1)
+    new_password: str = Field(min_length=6)
+
+
 class AdminPagoUpdate(BaseModel):
     estado: Literal["en_proceso", "completado", "cancelado"]
 
