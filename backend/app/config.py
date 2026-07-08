@@ -7,6 +7,15 @@ class Settings(BaseSettings):
     secret_key: str
     algorithm: str = "HS256"
     access_token_expire_minutes: int = 1440
+    admin_email: str = "admin@animalitoplus.com"
+    admin_password: str = ""
+    test_email: str = "test@animalitoplus.com"
+    test_password: str = ""
+    casa_nombre: str = "Casa"
+    casa_banco: str = "Banco Mercantil"
+    casa_banco_codigo: str = "0105"
+    casa_cedula: str = ""
+    casa_telefono: str = ""
 
     class Config:
         env_file = ".env"

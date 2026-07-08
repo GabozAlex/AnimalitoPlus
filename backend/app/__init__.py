@@ -73,16 +73,18 @@ from app.scheduler import start_scheduler
 def seed_config_defaults():
     from app.database import SessionLocal
     from app.models import Config
+    from app.config import get_settings
 
+    settings = get_settings()
     db = SessionLocal()
     try:
         DEFAULTS = {
             "casa": {
-                "nombre": "Gabriel Alejandro Rosas Rosas",
-                "banco": "Banco Mercantil",
-                "banco_codigo": "0105",
-                "cedula": "27650586",
-                "telefono": "4123656230",
+                "nombre": settings.casa_nombre,
+                "banco": settings.casa_banco,
+                "banco_codigo": settings.casa_banco_codigo,
+                "cedula": settings.casa_cedula,
+                "telefono": settings.casa_telefono,
             },
             "config_general": {"multiplicador": 30},
             "scheduler": {"habilitado": True, "intervalo_minutos": 60},
@@ -128,20 +130,26 @@ def seed_animales():
 def seed_initial_users():
     from app.database import SessionLocal
     from app.models import Usuario, RolEnum
+    from app.config import get_settings
 
+    settings = get_settings()
     db = SessionLocal()
     try:
         admin_exists = db.query(Usuario).filter(Usuario.rol == "admin").first()
         if admin_exists:
             print(f"[users] Admin ya existe: {admin_exists.correo}")
         else:
-            import os
             from passlib.hash import bcrypt
 
-            admin_email = os.environ.get("ADMIN_EMAIL", "admin@animalitoplus.com")
-            admin_pass = os.environ.get("ADMIN_PASSWORD", "admin123")
-            test_email = os.environ.get("TEST_EMAIL", "test@animalitoplus.com")
-            test_pass = os.environ.get("TEST_PASSWORD", "test123")
+            admin_email = settings.admin_email
+            admin_pass = settings.admin_password
+            test_email = settings.test_email
+            test_pass = settings.test_password
+
+            if not admin_pass:
+                raise RuntimeError("ADMIN_PASSWORD no está configurada")
+            if not test_pass:
+                raise RuntimeError("TEST_PASSWORD no está configurada")
 
             users = [
                 ("Admin", "Principal", admin_email, bcrypt.hash(admin_pass), "admin"),
