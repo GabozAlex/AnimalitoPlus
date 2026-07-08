@@ -95,15 +95,6 @@ class Token(BaseModel):
     usuario: UsuarioOut
 
 
-class ForgotPasswordRequest(BaseModel):
-    correo: EmailStr
-
-
-class ResetPasswordRequest(BaseModel):
-    token: str
-    new_password: str = Field(min_length=6)
-
-
 # ===== ESQUEMAS DE APUESTA =====
 
 class DetalleApuestaCreate(BaseModel):

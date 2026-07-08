@@ -12,6 +12,7 @@ from app.database import get_db
 from app.models import Usuario, Apuesta, DetalleApuesta, Transaccion, Resultado, Config, Auditoria, Notificacion, Cupo, AcumuladoCupo, Aviso, Animal, Sorteo
 from app.schemas import AdminUsuarioUpdate, ApuestaOut, ReporteOut, ResultadoCreate, ResultadoUpdate, TransaccionOut, AdminPagoUpdate
 from app.auth import require_admin, get_current_user
+from app.animales import ANIMALES_HARDCODE
 
 
 
