@@ -580,11 +580,9 @@ ul { list-style: none; padding: 0; margin: 0; }
 /* Roulette grid - bigger */
 .animal-grid {
   display: grid;
-  grid-template-columns: 80px repeat(6, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 3px;
   padding: 0 16px 16px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
 }
 .animal-grid::-webkit-scrollbar { display: none; }
 .animal-grid .animal-item {
@@ -641,16 +639,7 @@ ul { list-style: none; padding: 0; margin: 0; }
 /* Roulette colors */
 .animal-grid .animal-item.red { background: #dc2626; }
 .animal-grid .animal-item.black { background: #1e293b; }
-.animal-grid .animal-item.zero { 
-  background: #16a34a;
-  grid-column: 1;
-}
-.animal-grid .animal-item.zero[data-id="00"] {
-  grid-row: 1 / 3;
-}
-.animal-grid .animal-item.zero[data-id="0"] {
-  grid-row: 3;
-}
+.animal-grid .animal-item.zero { background: #16a34a; }
 .animal-grid .animal-item.zero .roulette-num { font-size: 18px; }
 .animal-grid .animal-item.zero .roulette-img { width: 44px; height: 44px; }
 
