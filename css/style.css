@@ -583,6 +583,8 @@ ul { list-style: none; padding: 0; margin: 0; }
   grid-template-columns: repeat(3, 1fr);
   gap: 3px;
   padding: 0 16px 16px;
+  max-width: 380px;
+  margin: 0 auto;
 }
 .animal-grid::-webkit-scrollbar { display: none; }
 .animal-grid .animal-item {
