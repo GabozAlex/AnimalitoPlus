@@ -221,7 +221,7 @@ let ANIMALES = [
   { id: 33, numero: '33', nombre: 'PESCADO',  icono: 'fa-fish' },
   { id: 34, numero: '34', nombre: 'VENADO',   icono: 'fa-paw' },
   { id: 35, numero: '35', nombre: 'JIRAFA',   icono: 'fa-paw' },
-  { id: 36, numero: '36', nombre: 'CULEBRA',  icono: 'fa-worm' },
+  { id: 36, numero: '36', nombre: 'CULEBRA',  icono: 'fa-snake' },
 ];
 
 async function loadAnimalesFromAPI() {
