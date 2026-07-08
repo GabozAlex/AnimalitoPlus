@@ -624,6 +624,19 @@ ul { list-style: none; padding: 0; margin: 0; }
   display: block;
   transition: opacity .2s;
 }
+.animal-grid .animal-item .roulette-name {
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,.5);
+  line-height: 1;
+  margin-top: 2px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
 
 /* Roulette colors */
 .animal-grid .animal-item.red { background: #dc2626; }
