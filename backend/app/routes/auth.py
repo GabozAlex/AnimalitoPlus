@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models import Usuario
-from app.schemas import UsuarioCreate, UsuarioLogin, UsuarioOut, UsuarioUpdate, Token
+from app.schemas import UsuarioCreate, UsuarioLogin, UsuarioOut, UsuarioUpdate, Token, PasswordChange
 from app.auth import hash_password, verify_password, create_access_token, get_current_user
 from app.limiter import limiter
 
@@ -79,3 +79,16 @@ def update_perfil(data: UsuarioUpdate, user: Usuario = Depends(get_current_user)
 @router.get("/balance")
 def get_balance(user: Usuario = Depends(get_current_user)):
     return {"saldo": user.saldo}
+
+
+@router.put("/password")
+def change_password(
+    data: PasswordChange,
+    user: Usuario = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    if not verify_password(data.current_password, user.clave):
+        raise HTTPException(status_code=400, detail="Contraseña actual incorrecta")
+    user.clave = hash_password(data.new_password)
+    db.commit()
+    return {"mensaje": "Contraseña actualizada correctamente"}
