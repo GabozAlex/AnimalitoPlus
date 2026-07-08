@@ -270,11 +270,15 @@
             </div>
             <div class="col-md-6">
               <label class="form-label">Banco</label>
-              <input type="text" class="form-control" id="cfgBanco" required>
+              <select class="form-select" id="cfgBanco" required onchange="actualizarCodigoBanco()">
+                <option value="">Seleccionar...</option>
+              </select>
             </div>
             <div class="col-md-4">
               <label class="form-label">Código del banco</label>
-              <input type="text" class="form-control" id="cfgCodigo" required>
+              <select class="form-select" id="cfgCodigo" required onchange="actualizarNombreBanco()">
+                <option value="">Seleccionar...</option>
+              </select>
             </div>
             <div class="col-md-4">
               <label class="form-label">Cédula</label>
@@ -939,14 +943,40 @@
       } catch(e) { console.error(e); }
     }
 
+    function _llenarBancos() {
+      const bancoSel = document.getElementById('cfgBanco');
+      const codigoSel = document.getElementById('cfgCodigo');
+      bancoSel.innerHTML = '<option value="">Seleccionar...</option>';
+      codigoSel.innerHTML = '<option value="">Seleccionar...</option>';
+      BANCOS.forEach(b => {
+        bancoSel.innerHTML += `<option value="${b.codigo}">${b.nombre}</option>`;
+        codigoSel.innerHTML += `<option value="${b.codigo}">${b.codigo} - ${b.nombre}</option>`;
+      });
+    }
+
+    function actualizarCodigoBanco() {
+      const codigo = document.getElementById('cfgBanco').value;
+      document.getElementById('cfgCodigo').value = codigo;
+    }
+
+    function actualizarNombreBanco() {
+      const codigo = document.getElementById('cfgCodigo').value;
+      document.getElementById('cfgBanco').value = codigo;
+    }
+
     async function cargarConfig() {
       try {
+        _llenarBancos();
         const res = await fetch(`${API}/api/admin/config/casa`, { headers: getHeaders() });
         if (!res.ok) return;
         const data = await res.json();
         document.getElementById('cfgNombre').value = data.nombre || '';
-        document.getElementById('cfgBanco').value = data.banco || '';
-        document.getElementById('cfgCodigo').value = data.banco_codigo || '';
+        if (data.banco_codigo) {
+          document.getElementById('cfgCodigo').value = data.banco_codigo;
+          actualizarNombreBanco();
+        } else {
+          document.getElementById('cfgBanco').value = data.banco || '';
+        }
         document.getElementById('cfgCedula').value = data.cedula || '';
         document.getElementById('cfgTelefono').value = data.telefono || '';
       } catch(e) { console.error(e); }
@@ -1021,10 +1051,13 @@
 
     async function guardarConfig(e) {
       e.preventDefault();
+      const selBanco = document.getElementById('cfgBanco');
+      const selCodigo = document.getElementById('cfgCodigo');
+      const bancoNombre = selBanco.options[selBanco.selectedIndex]?.text || '';
       const data = {
         nombre: document.getElementById('cfgNombre').value.trim(),
-        banco: document.getElementById('cfgBanco').value.trim(),
-        banco_codigo: document.getElementById('cfgCodigo').value.trim(),
+        banco: bancoNombre,
+        banco_codigo: selCodigo.value,
         cedula: document.getElementById('cfgCedula').value.trim(),
         telefono: document.getElementById('cfgTelefono').value.trim(),
       };
