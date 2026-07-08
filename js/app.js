@@ -72,6 +72,7 @@ async function apiFetch(path, options = {}) {
 }
 
 async function updateBalanceDisplay() {
+  if (!getToken()) return;
   const navEl = document.getElementById('navBalance');
   try {
     const res = await apiFetch('/api/auth/balance');
@@ -134,6 +135,7 @@ async function marcarLeida(id) {
 }
 
 function iniciarPollNotis() {
+  if (!getToken()) return;
   cargarContadorNotis();
   if (notifInterval) clearInterval(notifInterval);
   notifInterval = setInterval(async () => {
