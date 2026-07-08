@@ -347,7 +347,7 @@ async function logout() {
 
 async function showRechargeModal() {
   const token = getToken();
-  if (!token) return;
+  if (!token) { window.location.href = 'login.html'; return; }
 
   const res = await apiFetch('/api/pagos/config/casa');
   const casa = res.ok ? await res.json() : CASA;
@@ -436,7 +436,7 @@ async function showRechargeModal() {
 
 async function showWithdrawModal() {
   const token = getToken();
-  if (!token) return;
+  if (!token) { window.location.href = 'login.html'; return; }
   let saldoActual = 0;
   try {
     const r = await apiFetch('/api/auth/balance');
