@@ -12,7 +12,7 @@ def normalize_phone(v: str) -> str:
         limpio = limpio[1:]
     if len(limpio) != 10:
         raise ValueError('El teléfono debe tener 10 dígitos')
-    if not limpio.startswith(('412', '414', '416', '424', '426')) and not limpio.startswith('2'):
+    if not limpio.startswith(('412', '414', '416', '422', '424', '426')) and not limpio.startswith('2'):
         raise ValueError('Teléfono inválido: debe ser un número venezolano')
     return limpio
 

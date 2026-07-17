@@ -27,7 +27,10 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       if (!res.ok) {
         const err = await res.json();
-        showError('regUsuario', err.detail || 'Error al registrar');
+        const msg = Array.isArray(err.detail)
+          ? err.detail.map(e => e.msg).join('. ')
+          : (err.detail || 'Error al registrar');
+        showError('regUsuario', msg);
         return;
       }
       const data = await res.json();
