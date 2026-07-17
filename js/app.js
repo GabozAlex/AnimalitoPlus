@@ -288,7 +288,7 @@ const BANCOS = [
 
 const CASA = {};
 
-const MOVIL_PREFIXES = ['412', '414', '416', '424', '426'];
+const MOVIL_PREFIXES = ['412', '414', '416', '422', '424', '426'];
 
 function normalizePhone(raw) {
   const digits = raw.replace(/\D/g, '');
