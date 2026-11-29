@@ -31,6 +31,7 @@ Jugar _ Juegoactivo_files/
 .env
 .env.*
 backend/.env
+render_env_vars.txt
 
 # Generated files
 *.pdf
